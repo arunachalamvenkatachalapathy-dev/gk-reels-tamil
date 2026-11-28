@@ -1289,7 +1289,12 @@
       "run_id": "46152611350",
       "youtube_id": "e1ME4GJcDzY",
       "destinations": {
-        "youtube": "e1ME4GJcDzY"
+        "youtube": "e1ME4GJcDzY",
+        "facebook": {
+          "id": "1814406259800376",
+          "status": "published",
+          "url": "/reel/1814406259800376/"
+        }
       },
       "published_at": "2026-11-28T14:02:57.403143+00:00"
     }
