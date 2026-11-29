@@ -1341,7 +1341,12 @@
       "run_id": "46270657385",
       "youtube_id": "tVF-dSMjOoM",
       "destinations": {
-        "youtube": "tVF-dSMjOoM"
+        "youtube": "tVF-dSMjOoM",
+        "facebook": {
+          "id": "1132482492990259",
+          "status": "published",
+          "url": "/reel/1132482492990259/"
+        }
       },
       "published_at": "2026-11-29T14:03:03.182198+00:00"
     }
