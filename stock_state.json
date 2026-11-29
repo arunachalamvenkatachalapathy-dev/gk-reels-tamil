@@ -2430,6 +2430,13 @@
         "drift_seconds": 184
       },
       "mode": "scheduled"
+    },
+    {
+      "at": "2026-11-29T02:20:32.767149+00:00",
+      "run_id": "46215320508",
+      "event": "workflow_dispatch",
+      "slot": null,
+      "mode": "instagram-retry"
     }
   ],
   "skipped_external": []
