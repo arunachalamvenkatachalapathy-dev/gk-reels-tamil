@@ -1387,10 +1387,15 @@
       "slot": "afternoon",
       "opens_at": "2026-11-30T19:30:00+05:30",
       "drift_seconds": 186,
-      "status": "pending",
+      "status": "published",
       "question_id": "p1216-e1",
       "sha256": "dc1349d24ffaa4cbfcb26757a3b2441e512a0695214f0dbd372cd36fbff5c309",
-      "run_id": "46434656209"
+      "run_id": "46434656209",
+      "youtube_id": "fDkv8P_6hyo",
+      "destinations": {
+        "youtube": "fDkv8P_6hyo"
+      },
+      "published_at": "2026-11-30T14:03:12.488092+00:00"
     }
   },
   "published_ids": [
@@ -1446,7 +1451,8 @@
     "p1126-e1",
     "p1184-e1",
     "p1194-e2",
-    "p1201-e1"
+    "p1201-e1",
+    "p1216-e1"
   ],
   "checks": [
     {
