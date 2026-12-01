@@ -1419,7 +1419,12 @@
       "run_id": "46558088595",
       "youtube_id": "4TkbHRPK0Rw",
       "destinations": {
-        "youtube": "4TkbHRPK0Rw"
+        "youtube": "4TkbHRPK0Rw",
+        "facebook": {
+          "id": "2155382798479314",
+          "status": "published",
+          "url": "/reel/2155382798479314/"
+        }
       },
       "published_at": "2026-12-01T02:03:17.988418+00:00"
     }
