@@ -1523,7 +1523,12 @@
       "run_id": "47016549801",
       "youtube_id": "LbOGgoZrazc",
       "destinations": {
-        "youtube": "LbOGgoZrazc"
+        "youtube": "LbOGgoZrazc",
+        "facebook": {
+          "id": "1525214719575852",
+          "status": "published",
+          "url": "/reel/1525214719575852/"
+        }
       },
       "published_at": "2026-12-03T02:03:10.430786+00:00"
     }
