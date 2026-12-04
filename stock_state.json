@@ -1575,7 +1575,12 @@
       "run_id": "47248546589",
       "youtube_id": "TOFNo-hDRjM",
       "destinations": {
-        "youtube": "TOFNo-hDRjM"
+        "youtube": "TOFNo-hDRjM",
+        "facebook": {
+          "id": "2586429431821869",
+          "status": "published",
+          "url": "/reel/2586429431821869/"
+        }
       },
       "published_at": "2026-12-04T02:03:23.021440+00:00"
     }
