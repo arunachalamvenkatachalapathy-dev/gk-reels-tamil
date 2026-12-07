@@ -1757,7 +1757,12 @@
       "run_id": "47837229056",
       "youtube_id": "0RdLPN70apo",
       "destinations": {
-        "youtube": "0RdLPN70apo"
+        "youtube": "0RdLPN70apo",
+        "facebook": {
+          "id": "1522538729751536",
+          "status": "published",
+          "url": "/reel/1522538729751536/"
+        }
       },
       "published_at": "2026-12-07T14:03:06.014546+00:00"
     }
