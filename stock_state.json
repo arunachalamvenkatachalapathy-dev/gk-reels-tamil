@@ -1809,7 +1809,12 @@
       "run_id": "48076808336",
       "youtube_id": "loeFXDrcdZo",
       "destinations": {
-        "youtube": "loeFXDrcdZo"
+        "youtube": "loeFXDrcdZo",
+        "facebook": {
+          "id": "1810827796794410",
+          "status": "published",
+          "url": "/reel/1810827796794410/"
+        }
       },
       "published_at": "2026-12-08T14:03:01.875342+00:00"
     }
