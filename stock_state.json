@@ -1913,7 +1913,12 @@
       "run_id": "48563077802",
       "youtube_id": "m0NmCmh7Nx0",
       "destinations": {
-        "youtube": "m0NmCmh7Nx0"
+        "youtube": "m0NmCmh7Nx0",
+        "facebook": {
+          "id": "2378353616232791",
+          "status": "published",
+          "url": "/reel/2378353616232791/"
+        }
       },
       "published_at": "2026-12-10T14:02:55.736224+00:00"
     }
