@@ -1887,7 +1887,12 @@
       "run_id": "48453277864",
       "youtube_id": "IISpce4BPJs",
       "destinations": {
-        "youtube": "IISpce4BPJs"
+        "youtube": "IISpce4BPJs",
+        "facebook": {
+          "id": "1056013354202322",
+          "status": "published",
+          "url": "/reel/1056013354202322/"
+        }
       },
       "published_at": "2026-12-10T02:02:48.655305+00:00"
     }
