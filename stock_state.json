@@ -1965,7 +1965,12 @@
       "run_id": "48798776807",
       "youtube_id": "LK2pCuFOHGA",
       "destinations": {
-        "youtube": "LK2pCuFOHGA"
+        "youtube": "LK2pCuFOHGA",
+        "facebook": {
+          "id": "2198092597734027",
+          "status": "published",
+          "url": "/reel/2198092597734027/"
+        }
       },
       "published_at": "2026-12-11T14:06:36.156894+00:00"
     }
