@@ -1939,7 +1939,12 @@
       "run_id": "48695161154",
       "youtube_id": "DhqFxpuOe-M",
       "destinations": {
-        "youtube": "DhqFxpuOe-M"
+        "youtube": "DhqFxpuOe-M",
+        "facebook": {
+          "id": "2130529170914537",
+          "status": "published",
+          "url": "/reel/2130529170914537/"
+        }
       },
       "published_at": "2026-12-11T02:04:11.277388+00:00"
     }
