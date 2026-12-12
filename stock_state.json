@@ -2017,7 +2017,12 @@
       "run_id": "48983190989",
       "youtube_id": "Kmo2glixXCs",
       "destinations": {
-        "youtube": "Kmo2glixXCs"
+        "youtube": "Kmo2glixXCs",
+        "facebook": {
+          "id": "1613029147292860",
+          "status": "published",
+          "url": "/reel/1613029147292860/"
+        }
       },
       "published_at": "2026-12-12T14:04:08.449511+00:00"
     }
