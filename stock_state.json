@@ -2011,10 +2011,15 @@
       "slot": "afternoon",
       "opens_at": "2026-12-12T19:30:00+05:30",
       "drift_seconds": 242,
-      "status": "pending",
+      "status": "published",
       "question_id": "p1480-e2",
       "sha256": "5d256718e405a103531433c9904870c03a4f80b4f7015ad246301285b6246bf4",
-      "run_id": "48983190989"
+      "run_id": "48983190989",
+      "youtube_id": "Kmo2glixXCs",
+      "destinations": {
+        "youtube": "Kmo2glixXCs"
+      },
+      "published_at": "2026-12-12T14:04:08.449511+00:00"
     }
   },
   "published_ids": [
@@ -2094,7 +2099,8 @@
     "p1448-e1",
     "p1448-e2",
     "p1478-e1",
-    "p1479-e2"
+    "p1479-e2",
+    "p1480-e2"
   ],
   "checks": [
     {
