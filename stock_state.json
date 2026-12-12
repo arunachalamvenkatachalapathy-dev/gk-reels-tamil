@@ -1991,7 +1991,12 @@
       "run_id": "48916676684",
       "youtube_id": "VVdwl3XxIco",
       "destinations": {
-        "youtube": "VVdwl3XxIco"
+        "youtube": "VVdwl3XxIco",
+        "facebook": {
+          "id": "4576001655948883",
+          "status": "published",
+          "url": "/reel/4576001655948883/"
+        }
       },
       "published_at": "2026-12-12T02:02:58.253784+00:00"
     }
