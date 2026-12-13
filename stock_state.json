@@ -2069,7 +2069,12 @@
       "run_id": "49119340655",
       "youtube_id": "vsrnc_lKzME",
       "destinations": {
-        "youtube": "vsrnc_lKzME"
+        "youtube": "vsrnc_lKzME",
+        "facebook": {
+          "id": "1137579255569648",
+          "status": "published",
+          "url": "/reel/1137579255569648/"
+        }
       },
       "published_at": "2026-12-13T14:06:56.411386+00:00"
     }
