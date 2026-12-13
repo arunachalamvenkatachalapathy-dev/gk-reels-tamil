@@ -2043,7 +2043,12 @@
       "run_id": "49054252317",
       "youtube_id": "Ri8TJk4BmNI",
       "destinations": {
-        "youtube": "Ri8TJk4BmNI"
+        "youtube": "Ri8TJk4BmNI",
+        "facebook": {
+          "id": "2232468200668349",
+          "status": "published",
+          "url": "/reel/2232468200668349/"
+        }
       },
       "published_at": "2026-12-13T02:02:55.871241+00:00"
     }
