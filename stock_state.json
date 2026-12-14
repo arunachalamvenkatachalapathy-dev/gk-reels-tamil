@@ -2095,7 +2095,12 @@
       "run_id": "49195700645",
       "youtube_id": "DadDgwkv_C0",
       "destinations": {
-        "youtube": "DadDgwkv_C0"
+        "youtube": "DadDgwkv_C0",
+        "facebook": {
+          "id": "1780728713010169",
+          "status": "published",
+          "url": "/reel/1780728713010169/"
+        }
       },
       "published_at": "2026-12-14T02:02:53.549335+00:00"
     }
