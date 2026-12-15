@@ -2173,7 +2173,12 @@
       "run_id": "49557907232",
       "youtube_id": "DSHqY6eHvX0",
       "destinations": {
-        "youtube": "DSHqY6eHvX0"
+        "youtube": "DSHqY6eHvX0",
+        "facebook": {
+          "id": "1181731247668301",
+          "status": "published",
+          "url": "/reel/1181731247668301/"
+        }
       },
       "published_at": "2026-12-15T14:02:52.977161+00:00"
     }
