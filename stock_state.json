@@ -2225,7 +2225,12 @@
       "run_id": "49814938526",
       "youtube_id": "LvSMEDHF7LI",
       "destinations": {
-        "youtube": "LvSMEDHF7LI"
+        "youtube": "LvSMEDHF7LI",
+        "facebook": {
+          "id": "2629356614158031",
+          "status": "published",
+          "url": "/reel/2629356614158031/"
+        }
       },
       "published_at": "2026-12-16T14:04:54.377321+00:00"
     }
