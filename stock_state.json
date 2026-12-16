@@ -2199,7 +2199,12 @@
       "run_id": "49698144073",
       "youtube_id": "ra0Vh0oK-hc",
       "destinations": {
-        "youtube": "ra0Vh0oK-hc"
+        "youtube": "ra0Vh0oK-hc",
+        "facebook": {
+          "id": "2240308420255203",
+          "status": "published",
+          "url": "/reel/2240308420255203/"
+        }
       },
       "published_at": "2026-12-16T02:04:10.592028+00:00"
     }
