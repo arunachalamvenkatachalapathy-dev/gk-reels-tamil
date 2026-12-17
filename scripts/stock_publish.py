@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -85,6 +86,32 @@ def dispatch_mode(event, mode=None):
     return mode
 
 
+def _letter(ch):
+    return ch.isalpha() or unicodedata.category(ch).startswith("M")
+
+
+def space_numbers(text):
+    """Put a space between a number and a letter glued to it, in either
+    direction, so a Tamil or English line reads as separate words instead of
+    one run-together token. Hashtags and links are left untouched so '#GK2026'
+    and URLs keep working."""
+    if not isinstance(text, str) or not text:
+        return text
+
+    def fix(match):
+        token = match.group(0)
+        if token.startswith("#") or "://" in token or token.startswith("www."):
+            return token
+        out = []
+        for ch in token:
+            if out and ((out[-1].isdigit() and _letter(ch)) or (_letter(out[-1]) and ch.isdigit())):
+                out.append(" ")
+            out.append(ch)
+        return "".join(out)
+
+    return re.sub(r"\S+", fix, text)
+
+
 def validate_title(title):
     if not title or len(title) > 100:
         raise ValueError("Invalid title length")
@@ -118,7 +145,13 @@ def validate_manifest(manifest, channel_id, title_overrides=None, qid=None):
     videos = manifest.get("videos") or []
     if len(videos) != 1:
         raise ValueError("Stock ZIP must carry exactly one video manifest")
-    v = videos[0]
+    v = dict(videos[0])
+    spaced_title = space_numbers(v.get("title", ""))
+    if spaced_title and len(spaced_title) <= 100:
+        v["title"] = spaced_title
+    elif spaced_title:
+        print(f"Title left as written: spacing it would pass the 100-character limit ({len(spaced_title)})")
+    v["description"] = space_numbers(v.get("description", ""))
     validate_title(v.get("title", ""))
     if len(v.get("description", "")) > 5000:
         raise ValueError("Description too long")
@@ -377,7 +410,8 @@ def main():
             state["rejected"] = rejected[-500:]
             print(f"Reject {qid} ({item['name']}): {exc}")
             continue
-        if manifest["title"] in known_titles:
+        title_key = re.sub(r"\s+", "", manifest["title"])
+        if manifest["title"] in known_titles or title_key in {re.sub(r"\s+", "", t) for t in known_titles}:
             state.setdefault("skipped_external", []).append({"question_id": qid, "reason": "title already on channel", "at": now.isoformat()})
             print(f"Skip {qid}: its title is already uploaded on the channel (owner-scheduled copy).")
             continue
