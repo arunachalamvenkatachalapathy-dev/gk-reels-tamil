@@ -208,3 +208,22 @@ class ReadRetry(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NumberSpacing(unittest.TestCase):
+    """A number glued to a word reads as one word; the card and title must space it."""
+
+    def test_tamil_number_is_separated(self):
+        self.assertEqual(sp.space_numbers("திருக்குறள்620இடைவிடாத முயற்சி"),
+                         "திருக்குறள் 620 இடைவிடாத முயற்சி")
+
+    def test_english_number_is_separated(self):
+        self.assertEqual(sp.space_numbers("What does Thirukkural620 say?"),
+                         "What does Thirukkural 620 say?")
+
+    def test_hashtags_and_links_are_untouched(self):
+        text = "#GK2026 https://example.org/Thirukkural620"
+        self.assertEqual(sp.space_numbers(text), text)
+
+    def test_newlines_survive(self):
+        self.assertEqual(sp.space_numbers("one\n1920-1926காலத்தில்"), "one\n1920-1926 காலத்தில்")
