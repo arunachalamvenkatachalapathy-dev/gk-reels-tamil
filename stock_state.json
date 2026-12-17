@@ -2251,7 +2251,12 @@
       "run_id": "49955824930",
       "youtube_id": "KescEak9hnM",
       "destinations": {
-        "youtube": "KescEak9hnM"
+        "youtube": "KescEak9hnM",
+        "facebook": {
+          "id": "1018825814617290",
+          "status": "published",
+          "url": "/reel/1018825814617290/"
+        }
       },
       "published_at": "2026-12-17T02:02:45.476070+00:00"
     }
