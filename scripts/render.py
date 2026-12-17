@@ -1,5 +1,5 @@
 """Bank-driven bilingual English-first/Tamil-fallback renderer; no uploader."""
-import os,json,asyncio,subprocess,shutil
+import os,json,asyncio,subprocess,shutil,unicodedata
 """Bilingual TNPSC layout proof: English first, Tamil fallback; no publishing."""
 import sys,json,base64,math,html
 from pathlib import Path
@@ -10,6 +10,32 @@ def esc(s):return html.escape(s)
 
 ASSETS=str(ROOT/'assets')
 BASE=str(ROOT)
+def _letter(ch):
+    return ch.isalpha() or unicodedata.category(ch).startswith("M")
+
+
+def space_numbers(text):
+    """Put a space between a number and a letter glued to it, in either
+    direction, so a Tamil or English line reads as separate words instead of
+    one run-together token. Hashtags and links are left untouched so '#GK2026'
+    and URLs keep working."""
+    if not isinstance(text, str) or not text:
+        return text
+
+    def fix(match):
+        token = match.group(0)
+        if token.startswith("#") or "://" in token or token.startswith("www."):
+            return token
+        out = []
+        for ch in token:
+            if out and ((out[-1].isdigit() and _letter(ch)) or (_letter(out[-1]) and ch.isdigit())):
+                out.append(" ")
+            out.append(ch)
+        return "".join(out)
+
+    return re.sub(r"\S+", fix, text)
+
+
 def prepare_content(q):
     checked=json.loads((ROOT/'data/reviewed_ta.json').read_text(encoding='utf-8'))
     if q.get('id') not in checked:raise ValueError('Source-checked review required')
@@ -20,6 +46,10 @@ def prepare_content(q):
         if len(content.get(field,[]))!=4 or any(not isinstance(x,str) or not x.strip() for x in content[field]):raise ValueError('Four bilingual factual options required')
     if not isinstance(content.get('correct_index'),int) or not 0<=content['correct_index']<4:raise ValueError('Invalid answer')
     content['question']=content.get('display_question',content['question'])
+    for field in ('question','question_en','display_question','explanation','explanation_en'):
+        if isinstance(content.get(field),str):content[field]=space_numbers(content[field])
+    for field in ('options','options_en'):
+        if isinstance(content.get(field),list):content[field]=[space_numbers(x) for x in content[field]]
     return content
 
 def get_audio_duration(path):
