@@ -2355,7 +2355,12 @@
       "run_id": "50429307209",
       "youtube_id": "BafgPkQ_sfM",
       "destinations": {
-        "youtube": "BafgPkQ_sfM"
+        "youtube": "BafgPkQ_sfM",
+        "facebook": {
+          "id": "29559953503699257",
+          "status": "published",
+          "url": "/reel/29559953503699257/"
+        }
       },
       "published_at": "2026-12-19T02:05:32.222116+00:00"
     }
