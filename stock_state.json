@@ -2511,7 +2511,12 @@
       "run_id": "50951144622",
       "youtube_id": "TYeq8VWRaII",
       "destinations": {
-        "youtube": "TYeq8VWRaII"
+        "youtube": "TYeq8VWRaII",
+        "facebook": {
+          "id": "1503799451376300",
+          "status": "published",
+          "url": "/reel/1503799451376300/"
+        }
       },
       "published_at": "2026-12-22T02:09:07.135298+00:00"
     }
