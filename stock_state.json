@@ -2589,7 +2589,12 @@
       "run_id": "51351453571",
       "youtube_id": "Equs1TsU3Dc",
       "destinations": {
-        "youtube": "Equs1TsU3Dc"
+        "youtube": "Equs1TsU3Dc",
+        "facebook": {
+          "id": "1527394702824334",
+          "status": "published",
+          "url": "/reel/1527394702824334/"
+        }
       },
       "published_at": "2026-12-23T14:06:13.095439+00:00"
     }
