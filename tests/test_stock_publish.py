@@ -125,9 +125,11 @@ class TitleOverride(unittest.TestCase):
         v = sp.validate_manifest(self.manifest("x" * 120), CONFIG["channel_id"], overrides)
         self.assertEqual(v["title"], "Short Title | Tamil GK #Shorts")
 
-    def test_unrelated_override_leaves_bad_title_rejected(self):
-        with self.assertRaises(ValueError):
-            sp.validate_manifest(self.manifest("x" * 120), CONFIG["channel_id"], {"p9999-e1": "Other | Tamil GK #Shorts"}, "p0226-e1")
+    def test_unrelated_override_leaves_bad_title_repaired(self):
+        v = sp.validate_manifest(self.manifest("x" * 120), CONFIG["channel_id"], {"p9999-e1": "Other | Tamil GK #Shorts"}, "p0226-e1")
+        self.assertLessEqual(len(v["title"]), 100)
+        self.assertNotIn("\n", v["title"])
+        self.assertNotEqual(v["title"], "x" * 120)
 
     def test_override_itself_validated(self):
         with self.assertRaises(ValueError):
@@ -136,8 +138,9 @@ class TitleOverride(unittest.TestCase):
             sp.validate_manifest(self.manifest("x" * 120), CONFIG["channel_id"], {"p0226-e1": "யார்? | Tamil GK #Shorts"}, "p0226-e1")
 
     def test_no_overrides_unchanged_behaviour(self):
-        with self.assertRaises(ValueError):
-            sp.validate_manifest(self.manifest("x" * 120), CONFIG["channel_id"])
+        repaired = sp.validate_manifest(self.manifest("x" * 120), CONFIG["channel_id"])
+        self.assertLessEqual(len(repaired["title"]), 100)
+        self.assertNotIn("\n", repaired["title"])
         v = sp.validate_manifest(self.manifest("Q? #Shorts"), CONFIG["channel_id"], None, "p0226-e1")
         self.assertEqual(v["title"], "Q? #Shorts")
 
