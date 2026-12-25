@@ -22,11 +22,98 @@ ROOT = Path(__file__).resolve().parents[1]
 IST = timezone(timedelta(hours=5, minutes=30))
 ZIP_NAME = re.compile(r"^GK_TA_private_(p\d+-e\d+)\.zip$")
 TAMIL_CHAR = re.compile(r"[஀-௿]")
+DRIVE_SCOPE = ["https://www.googleapis.com/auth/drive.readonly"]
 
-# A stock title is broken when it carries a quoted verse, a line break, or a
-# mid-question cut. Titles must be one line, the question only, never a fragment.
+
 BANK_PATH = ROOT / "data" / "questions_ta.json"
 _QUESTION_INDEX = {}
+
+
+def load(p):
+    return json.loads(Path(p).read_text())
+
+
+def save(p, x):
+    Path(p).write_text(json.dumps(x, ensure_ascii=False, indent=2) + "\n")
+
+
+def persist(state_dir, state, config, note):
+    save(state_dir / config["state_file"], state)
+    subprocess.run(["git", "-C", str(state_dir), "add", config["state_file"]],
+                   check=True, stdout=subprocess.DEVNULL)
+    dirty = subprocess.run(["git", "-C", str(state_dir), "diff", "--cached", "--quiet"]).returncode != 0
+    if not dirty:
+        return
+    for args in (
+        ("commit", "-m", note),
+        ("push", "origin", "HEAD:" + config["state_branch"]),
+    ):
+        subprocess.run(["git", "-C", str(state_dir), *args], check=True, stdout=subprocess.DEVNULL)
+
+
+def parse_stock_name(name):
+    """Question id from a stock ZIP name, or None for pilots/records/foreign files."""
+    m = ZIP_NAME.match(name)
+    return m.group(1) if m else None
+
+
+def select_slot(now, config, state):
+    local = now.astimezone(IST)
+    today = local.date().isoformat()
+    for name, clock in config["slots"].items():
+        h, m = map(int, clock.split(":"))
+        opening = local.replace(hour=h, minute=m, second=0, microsecond=0)
+        lag = (local - opening).total_seconds()
+        key = f"{today}:{name}"
+        if name == "afternoon" and today <= config.get("studio_evening_until", ""):
+            continue  # owner-scheduled Studio uploads hold the evening slot until that date
+        if 0 <= lag < config["window_minutes"] * 60 and state.get("slots", {}).get(key, {}).get("status") != "published":
+            return {"key": key, "slot": name, "opens_at": opening.isoformat(), "drift_seconds": round(lag)}
+    return None
+
+
+def select_run_slot(now, config, state, mode):
+    if mode in ("facebook-retry", "instagram-retry"):
+        return None
+    if mode == "scheduled":
+        return select_slot(now, config, state)
+    local = now.astimezone(IST)
+    return {"key": f"manual:{local.date()}", "slot": "manual", "opens_at": now.isoformat(), "drift_seconds": 0}
+
+
+def dispatch_mode(event, mode=None):
+    if event != "workflow_dispatch":
+        return "scheduled"
+    mode = mode or "manual"
+    if mode not in ("manual", "scheduled", "facebook-retry", "instagram-retry"):
+        raise ValueError("Invalid dispatch mode")
+    return mode
+
+
+def _letter(ch):
+    return ch.isalpha() or unicodedata.category(ch).startswith("M")
+
+
+def space_numbers(text):
+    """Put a space between a number and a letter glued to it, in either
+    direction, so a Tamil or English line reads as separate words instead of
+    one run-together token. Hashtags and links are left untouched so '#GK2026'
+    and URLs keep working."""
+    if not isinstance(text, str) or not text:
+        return text
+
+    def fix(match):
+        token = match.group(0)
+        if token.startswith("#") or "://" in token or token.startswith("www."):
+            return token
+        out = []
+        for ch in token:
+            if out and ((out[-1].isdigit() and _letter(ch)) or (_letter(out[-1]) and ch.isdigit())):
+                out.append(" ")
+            out.append(ch)
+        return "".join(out)
+
+    return re.sub(r"\S+", fix, text)
 
 
 def question_en_index():
@@ -105,6 +192,32 @@ def clean_title(title, question_en=None, limit=100, force=False):
     return kept + suffix if kept else original
 
 
+def validate_title(title):
+    if not title or len(title) > 100:
+        raise ValueError("Invalid title length")
+    if TAMIL_CHAR.search(title):
+        raise ValueError("YouTube title must be English; Tamil script is not allowed")
+
+
+def apply_title_overrides(manifest, overrides, qid=None):
+    """Swap a stock manifest title for its owner-approved override (2026-11-03:
+    46 Drive-stock titles over the 100-char YouTube limit got shorter approved
+    replacements). Keyed by question id; a missing or unrelated id leaves the
+    manifest untouched. The override still goes through validate_title below."""
+    if not overrides:
+        return manifest
+    videos = manifest.get("videos") or []
+    if len(videos) != 1:
+        return manifest
+    key = qid or videos[0].get("question_id")
+    new_title = overrides.get(key)
+    if not new_title:
+        return manifest
+    manifest = dict(manifest)
+    manifest["videos"] = [dict(videos[0], title=new_title)]
+    return manifest
+
+
 def validate_manifest(manifest, channel_id, title_overrides=None, qid=None):
     manifest = apply_title_overrides(manifest, title_overrides, qid)
     if manifest.get("destination_channel_id") != channel_id:
@@ -119,10 +232,13 @@ def validate_manifest(manifest, channel_id, title_overrides=None, qid=None):
     elif spaced_title:
         print(f"Title left as written: spacing it would pass the 100-character limit ({len(spaced_title)})")
     qid_for_title = (v.get("question_id") or qid or "").strip()
-    repaired = clean_title(v.get("title", ""), question_en_index().get(qid_for_title))
-    if repaired != v.get("title"):
-        print("Title repaired:", v.get("title"), "->", repaired)
-        v["title"] = repaired
+    overrides = title_overrides or {}
+    owner_title = overrides.get(qid_for_title) or overrides.get(v.get("question_id") or "")
+    if not owner_title:
+        repaired = clean_title(v.get("title", ""), question_en_index().get(qid_for_title))
+        if repaired != v.get("title"):
+            print("Title repaired:", v.get("title"), "->", repaired)
+            v["title"] = repaired
     v["description"] = space_numbers(v.get("description", ""))
     validate_title(v.get("title", ""))
     if len(v.get("description", "")) > 5000:
