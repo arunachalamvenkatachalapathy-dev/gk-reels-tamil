@@ -6,6 +6,7 @@ publish path now uses. Clean titles are left exactly as they are.
 """
 import json
 import os
+import re
 import sys
 import time
 
@@ -31,8 +32,17 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds)
 
 
-def is_broken(title):
-    return ("\n" in (title or "")) or ("\u2026" in (title or "")) or (title or "").strip().startswith(('"', "\u201c"))
+def is_broken(title, question_en=None):
+    """A title needs repair when it carries a verse, a line break, an ellipsis, or is
+    a shortened run of the question (the cut case)."""
+    text = title or ""
+    if ("\n" in text) or ("\u2026" in text) or text.strip().startswith(('"', "\u201c")):
+        return True
+    if not question_en:
+        return False
+    core = re.sub(r"\s*#shorts\s*$", "", text, flags=re.IGNORECASE).strip()
+    question = re.sub(r"\s+", " ", sp._question_only(question_en)).strip()
+    return bool(core) and question.startswith(core) and len(core) < len(question)
 
 
 def main():
@@ -46,9 +56,10 @@ def main():
             videos[vid] = {"slot": key, "question_id": slot.get("question_id")}
 
     bank = sp.question_en_index()
+    report_bank = len(bank)
     youtube = youtube_client()
     ids = list(videos)
-    report = {"published": len(ids), "readable": 0, "broken": [], "fixed": 0, "errors": [], "changes": []}
+    report = {"published": len(ids), "readable": 0, "bank_index": len(bank), "broken": [], "fixed": 0, "errors": [], "changes": []}
 
     snippets = {}
     for start in range(0, len(ids), 50):
@@ -65,9 +76,10 @@ def main():
     for vid, snip in snippets.items():
         title = snip.get("title", "")
         qid = videos[vid].get("question_id") or ""
-        if not is_broken(title):
+        question_en = bank.get(qid)
+        if not is_broken(title, question_en):
             continue
-        fixed = sp.clean_title(title, bank.get(qid))
+        fixed = sp.clean_title(title, question_en, force=True)
         entry = {"video_id": vid, "question_id": qid, "old": title, "new": fixed}
         report["broken"].append(entry)
         if fixed == title:
