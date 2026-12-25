@@ -61,24 +61,29 @@ def _question_only(text):
 
 
 def _fit_words(text, limit):
-    """Cut at a word boundary, never mid-word and never on a dangling connective."""
+    """Cut at a word boundary, preferring a comma or colon break, never mid-word."""
     text = _single_line(text)
     if len(text) <= limit:
         return text
+    head = text[:limit]
+    for mark in (", ", ": ", "; "):
+        cut = head.rfind(mark)
+        if cut >= limit // 2:
+            return head[:cut].strip()
     kept = ""
     for word in text.split():
         if len(kept + " " + word) > limit:
             break
         kept = (kept + " " + word).strip()
-    kept = re.sub(r"\s+(of|in|on|at|by|for|to|with|and|or|the|a|an|from|is|are|was|were|that|this)$",
+    kept = re.sub(r"\s+(of|in|on|at|by|for|to|with|and|or|the|a|an|from|is|are|was|were|that|this|which|who)$",
                   "", kept, flags=re.IGNORECASE).strip()
     return kept
 
 
-def clean_title(title, question_en=None, limit=100):
+def clean_title(title, question_en=None, limit=100, force=False):
     """One line, question only, no verse, no cut word. Unchanged when already clean."""
     original = title or ""
-    broken = (
+    broken = force or (
         ("\n" in original)
         or ("\u2026" in original)
         or len(original) > limit
@@ -91,12 +96,13 @@ def clean_title(title, question_en=None, limit=100):
         base = _single_line(original)
     base = re.sub(r"\s*#shorts\b", "", base, flags=re.IGNORECASE)
     base = re.sub(r"[\s\u2026]+$", "", base).strip()
-    suffix = " #Shorts"
     if not base:
         return original
-    if len(base) + len(suffix) <= limit:
-        return base + suffix
-    return _fit_words(base, limit - len(suffix)) + suffix
+    suffix = " #Shorts"
+    if len(base) <= limit:
+        return base if len(base) + len(suffix) > limit else base + suffix
+    kept = _fit_words(base, limit - len(suffix))
+    return kept + suffix if kept else original
 
 
 def validate_manifest(manifest, channel_id, title_overrides=None, qid=None):
