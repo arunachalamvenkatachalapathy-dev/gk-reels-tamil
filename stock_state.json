@@ -2693,7 +2693,12 @@
       "run_id": "51798118795",
       "youtube_id": "3VZKo5Ia7ro",
       "destinations": {
-        "youtube": "3VZKo5Ia7ro"
+        "youtube": "3VZKo5Ia7ro",
+        "facebook": {
+          "id": "1160725230271108",
+          "status": "published",
+          "url": "/reel/1160725230271108/"
+        }
       },
       "published_at": "2026-12-25T14:15:44.319474+00:00"
     }
