@@ -55,11 +55,24 @@ def main():
         if vid and slot.get("status") == "published":
             videos[vid] = {"slot": key, "question_id": slot.get("question_id")}
 
-    bank = sp.question_en_index()
-    report_bank = len(bank)
+    bank = {}
+    bank_error = ""
+    try:
+        bank_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "questions_ta.json")
+        with open(bank_file, encoding="utf-8") as handle:
+            items = json.load(handle)
+        if isinstance(items, dict):
+            items = items.get("questions") or []
+        for item in items:
+            qid = item.get("id")
+            text = item.get("question_en") or ""
+            if qid and text:
+                bank[qid] = text
+    except Exception as exc:
+        bank_error = repr(exc)[:300]
     youtube = youtube_client()
     ids = list(videos)
-    report = {"published": len(ids), "readable": 0, "bank_index": len(bank), "broken": [], "fixed": 0, "errors": [], "changes": []}
+    report = {"published": len(ids), "readable": 0, "bank_index": len(bank), "bank_error": bank_error, "broken": [], "fixed": 0, "errors": [], "changes": []}
 
     snippets = {}
     for start in range(0, len(ids), 50):
