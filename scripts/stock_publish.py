@@ -34,6 +34,7 @@ AFFILIATE_DEFAULT_QUERY = 'tnpsc books'
 AFFILIATE_DEFAULT_LABEL = 'TNPSC'
 AFFILIATE_DESC_HEAD = 'இந்த தலைப்புக்கான புத்தகங்கள்'
 AFFILIATE_DISCLOSURE = 'இது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.'
+AFFILIATE_ASSOCIATE_LINE = 'Amazon Associate ஆக, தகுதியான வாங்குதல்களில் நான் கமிஷன் பெறுகிறேன்.'
 AFFILIATE_COMMENT = 'இன்றைய கேள்விக்கான புத்தகங்கள் ({label}):\n{url}\nஇது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.\nShorts கமெண்டில் லிங்க் கிளிக் ஆகாது, காபி செய்து பிரவுசரில் திறக்கவும்.\nஇலவச guide-க்கு "gk snippets" கமெண்ட் செய்யுங்கள்.'
 AFFILIATE_TOPICS = (
     (("article", "constitution", "parliament", "president", "fundamental right", "amendment", "lok sabha", "rajya sabha", "supreme court", "governor"), "indian polity books", "Indian Polity"),
@@ -59,7 +60,7 @@ def affiliate_url(query):
 
 def affiliate_description(description, query, label):
     head = AFFILIATE_DESC_HEAD + " (" + label + "): " + affiliate_url(query)
-    return (description or "").rstrip() + "\n\n" + head + "\n" + AFFILIATE_DISCLOSURE
+    return (description or "").rstrip() + "\n\n" + head + "\n" + AFFILIATE_DISCLOSURE + "\n" + AFFILIATE_ASSOCIATE_LINE
 
 
 def affiliate_comment(label, query):
