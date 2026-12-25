@@ -32,6 +32,15 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds)
 
 
+OVERRIDES = {
+    # Hand-written where the question itself runs past the 100-character limit.
+    "p0775-e3": "Who discovered the Pallavaram stone tool in 1863? #Shorts",
+    "p1077-e2": "Which city is the Birbal Sahni Institute of Palaeosciences in? #Shorts",
+    "p1324-e1": "Which Article makes free education a right for children aged 6 to 14? #Shorts",
+    "p1429-e2": "Which constitution did India borrow Fundamental Rights from? #Shorts",
+}
+
+
 def is_broken(title, question_en=None):
     """A title needs repair when it carries a verse, a line break, an ellipsis, or is
     a shortened run of the question (the cut case)."""
@@ -90,9 +99,14 @@ def main():
         title = snip.get("title", "")
         qid = videos[vid].get("question_id") or ""
         question_en = bank.get(qid)
-        if not is_broken(title, question_en):
+        if qid in OVERRIDES:
+            fixed = OVERRIDES[qid]
+        elif is_broken(title, question_en):
+            fixed = sp.clean_title(title, question_en, force=True)
+        else:
             continue
-        fixed = sp.clean_title(title, question_en, force=True)
+        if fixed == title:
+            continue
         entry = {"video_id": vid, "question_id": qid, "old": title, "new": fixed}
         report["broken"].append(entry)
         if fixed == title:
