@@ -128,6 +128,11 @@ def affiliate_description(description, query, label):
     return (description or "").rstrip() + "\n\n" + head + "\n" + AFFILIATE_DISCLOSURE + "\n" + AFFILIATE_ASSOCIATE_LINE
 
 
+def affiliate_query_for(manifest):
+    """(query, label) for a manifest when the main path did not compute it."""
+    return affiliate_pick(manifest.get("title", "") + " " + manifest.get("description", ""))
+
+
 def affiliate_comment(label, query):
     return AFFILIATE_COMMENT.format(label=label, url=affiliate_url(query))
 
@@ -547,9 +552,11 @@ def retry_facebook_failures(sd, state, config, drive, work):
                 if video_path is None:
                     video_path = work / manifest["file"]
                     video_path.write_bytes(video_bytes)
+                    if overlay_needed(key):
+                        video_path = burn_affiliate_link(video_path, affiliate_url(affiliate_query_for(manifest)[0]))
                 public_url = meta_publish.host_on_github_release(
-                    str(video_path), "ig-host-" + key.replace(":", "-") + "-" + qid, manifest["file"])
-                meta_publish.public_video(public_url, manifest["sha256"])
+                    str(video_path), "ig-host-" + key.replace(":", "-") + "-" + qid, Path(video_path).name)
+                meta_publish.public_video(public_url, hashlib.sha256(Path(video_path).read_bytes()).hexdigest())
                 receipt = meta_publish.publish_reel(public_url, ig_caption_for(manifest), lambda cp: None)
                 destinations["instagram"] = receipt
             errors.pop("instagram", None)
@@ -672,8 +679,8 @@ def main():
         try:
             import meta_publish as mp
             mp.preflight()
-            public_url = mp.host_on_github_release(str(video_path), "ig-host-" + slot["key"].replace(":", "-") + "-" + qid, manifest["file"])
-            mp.public_video(public_url, manifest["sha256"])
+            public_url = mp.host_on_github_release(str(video_path), "ig-host-" + slot["key"].replace(":", "-") + "-" + qid, Path(video_path).name)
+            mp.public_video(public_url, hashlib.sha256(Path(video_path).read_bytes()).hexdigest())
             ig_receipt = mp.publish_reel(public_url, ig_caption_for(manifest), lambda cp: None)
             destinations["instagram"] = ig_receipt
             state["slots"][slot["key"]]["destinations"] = destinations
