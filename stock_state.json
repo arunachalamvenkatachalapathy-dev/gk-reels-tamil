@@ -2755,6 +2755,12 @@
           "id": "3526301940902889",
           "status": "published",
           "url": "/reel/3526301940902889/"
+        },
+        "instagram": {
+          "id": "18121860938115726",
+          "container_id": "18165412636520782",
+          "status": "published",
+          "url": "https://www.instagram.com/reel/DhaibsfocTa/"
         }
       },
       "published_at": "2026-12-26T14:07:36.728252+00:00",
@@ -2763,9 +2769,7 @@
         "comment_id": "UgzACypxzwfhZi6aO3R4AaABAg",
         "text": "இன்றைய கேள்விக்கான புத்தகங்கள் (TNPSC):\nhttps://www.amazon.in/s?k=tnpsc+books&tag=beggy-21\nஇது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.\nShorts கமெண்டில் லிங்க் கிளிக் ஆகாது, காபி செய்து பிரவுசரில் திறக்கவும்.\nஇலவச guide-க்கு \"gk snippets\" கமெண்ட் செய்யுங்கள்."
       },
-      "destination_errors": {
-        "instagram": "Public video hash mismatch or hosting returned a login/HTML page"
-      }
+      "destination_errors": {}
     }
   },
   "published_ids": [
@@ -4952,6 +4956,13 @@
         "opens_at": "2026-12-26T19:30:00+05:30",
         "drift_seconds": 434
       },
+      "mode": "scheduled"
+    },
+    {
+      "at": "2026-12-26T14:10:26.379975+00:00",
+      "run_id": "51959120043",
+      "event": "workflow_dispatch",
+      "slot": null,
       "mode": "scheduled"
     }
   ],
