@@ -2750,7 +2750,12 @@
       "run_id": "51958760256",
       "youtube_id": "EdjTXk2w3yI",
       "destinations": {
-        "youtube": "EdjTXk2w3yI"
+        "youtube": "EdjTXk2w3yI",
+        "facebook": {
+          "id": "3526301940902889",
+          "status": "published",
+          "url": "/reel/3526301940902889/"
+        }
       },
       "published_at": "2026-12-26T14:07:36.728252+00:00",
       "affiliate_comment": {
