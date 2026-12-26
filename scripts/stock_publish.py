@@ -637,10 +637,10 @@ def main():
     qid, manifest, video_bytes = chosen
     affiliate_query_used, affiliate_label_used = affiliate_pick(manifest["title"] + " " + manifest["description"])
     manifest["description"] = affiliate_description(manifest["description"], affiliate_query_used, affiliate_label_used)
-    if overlay_needed(slot["key"]):
-        video_path = burn_affiliate_link(video_path, affiliate_url(affiliate_query_used))
     video_path = work / manifest["file"]
     video_path.write_bytes(video_bytes)
+    if overlay_needed(slot["key"]):
+        video_path = burn_affiliate_link(video_path, affiliate_url(affiliate_query_used))
     state["slots"][slot["key"]] = dict(slot, status="pending", question_id=qid, sha256=manifest["sha256"], run_id=os.getenv("GITHUB_RUN_ID"))
     persist(sd, state, config, "Reserve exact Tamil stock asset before external upload")
     try:
