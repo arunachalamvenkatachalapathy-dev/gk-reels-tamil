@@ -2815,7 +2815,12 @@
       "run_id": "52119910704",
       "youtube_id": "miPcTgzcrUQ",
       "destinations": {
-        "youtube": "miPcTgzcrUQ"
+        "youtube": "miPcTgzcrUQ",
+        "facebook": {
+          "id": "1485574293092957",
+          "status": "published",
+          "url": "/reel/1485574293092957/"
+        }
       },
       "published_at": "2026-12-27T14:05:01.571428+00:00",
       "affiliate_comment": {
