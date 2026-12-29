@@ -2898,6 +2898,17 @@
         "comment_id": "UgwyY-armpp9SXUQAyB4AaABAg",
         "text": "இன்றைய கேள்விக்கான புத்தகங்கள் (General Science):\nhttps://www.amazon.in/s?k=general+science+books&tag=beggy-21\nஇது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.\nShorts கமெண்டில் லிங்க் கிளிக் ஆகாது, காபி செய்து பிரவுசரில் திறக்கவும்.\nஇலவச guide-க்கு \"gk snippets\" கமெண்ட் செய்யுங்கள்."
       }
+    },
+    "2026-12-29:morning": {
+      "key": "2026-12-29:morning",
+      "slot": "morning",
+      "opens_at": "2026-12-29T07:30:00+05:30",
+      "drift_seconds": 1784,
+      "status": "pending",
+      "frame": "1080x1920",
+      "question_id": "p1731-e2",
+      "sha256": "e995825bce25ad80762a92de18636ce56817dced44eef085ccf66cba32fa9248",
+      "run_id": "52430572410"
     }
   },
   "published_ids": [
@@ -5178,6 +5189,18 @@
       "run_id": "52410807219",
       "event": "schedule",
       "slot": null,
+      "mode": "scheduled"
+    },
+    {
+      "at": "2026-12-29T02:29:43.826053+00:00",
+      "run_id": "52430572410",
+      "event": "workflow_dispatch",
+      "slot": {
+        "key": "2026-12-29:morning",
+        "slot": "morning",
+        "opens_at": "2026-12-29T07:30:00+05:30",
+        "drift_seconds": 1784
+      },
       "mode": "scheduled"
     }
   ],
