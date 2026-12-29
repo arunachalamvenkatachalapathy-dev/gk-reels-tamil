@@ -2943,7 +2943,12 @@
       "run_id": "52538258788",
       "youtube_id": "TefTgHiL9uA",
       "destinations": {
-        "youtube": "TefTgHiL9uA"
+        "youtube": "TefTgHiL9uA",
+        "facebook": {
+          "id": "30470264689328309",
+          "status": "published",
+          "url": "/reel/30470264689328309/"
+        }
       },
       "published_at": "2026-12-29T14:11:35.249327+00:00",
       "affiliate_comment": {
