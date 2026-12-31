@@ -3058,6 +3058,17 @@
         "comment_id": "Ugx5eWWz0S7KfpPDord4AaABAg",
         "text": "இன்றைய கேள்விக்கான புத்தகங்கள் (Indian Polity):\nhttps://www.amazon.in/s?k=indian+polity+books&tag=beggy-21\nஇது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.\nShorts கமெண்டில் லிங்க் கிளிக் ஆகாது, காபி செய்து பிரவுசரில் திறக்கவும்.\nஇலவச guide-க்கு \"gk snippets\" கமெண்ட் செய்யுங்கள்."
       }
+    },
+    "2026-12-31:afternoon": {
+      "key": "2026-12-31:afternoon",
+      "slot": "afternoon",
+      "opens_at": "2026-12-31T19:30:00+05:30",
+      "drift_seconds": 530,
+      "status": "pending",
+      "frame": "1080x1920",
+      "question_id": "p1763-e3",
+      "sha256": "5d713535073e41ec06e49f87cb03d2ee9fff12f8cb01f834f1fe8f4cb97692fb",
+      "run_id": "52978893176"
     }
   },
   "published_ids": [
@@ -5438,6 +5449,18 @@
       "run_id": "52936329932",
       "event": "schedule",
       "slot": null,
+      "mode": "scheduled"
+    },
+    {
+      "at": "2026-12-31T14:08:50.480686+00:00",
+      "run_id": "52978893176",
+      "event": "workflow_dispatch",
+      "slot": {
+        "key": "2026-12-31:afternoon",
+        "slot": "afternoon",
+        "opens_at": "2026-12-31T19:30:00+05:30",
+        "drift_seconds": 530
+      },
       "mode": "scheduled"
     }
   ],
