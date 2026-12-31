@@ -3039,7 +3039,12 @@
       "run_id": "52884025671",
       "youtube_id": "ab8pV-ngjps",
       "destinations": {
-        "youtube": "ab8pV-ngjps"
+        "youtube": "ab8pV-ngjps",
+        "facebook": {
+          "id": "1191145800366305",
+          "status": "published",
+          "url": "/reel/1191145800366305/"
+        }
       },
       "published_at": "2026-12-31T02:10:09.419202+00:00",
       "affiliate_comment": {
