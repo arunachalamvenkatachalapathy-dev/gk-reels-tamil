@@ -3071,7 +3071,12 @@
       "run_id": "52978893176",
       "youtube_id": "pCMa4PxM96E",
       "destinations": {
-        "youtube": "pCMa4PxM96E"
+        "youtube": "pCMa4PxM96E",
+        "facebook": {
+          "id": "1212141395102391",
+          "status": "published",
+          "url": "/reel/1212141395102391/"
+        }
       },
       "published_at": "2026-12-31T14:09:12.251437+00:00",
       "affiliate_comment": {
