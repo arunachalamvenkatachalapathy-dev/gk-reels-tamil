@@ -3128,11 +3128,16 @@
       "slot": "afternoon",
       "opens_at": "2027-01-01T19:30:00+05:30",
       "drift_seconds": 326,
-      "status": "pending",
+      "status": "published",
       "frame": "1080x1920",
       "question_id": "p1780-e2",
       "sha256": "c4b73b3317ef8c68b5de1003e76b8bd8bd12f6fa892aac3e00ea55ec65facfc1",
-      "run_id": "53149186708"
+      "run_id": "53149186708",
+      "youtube_id": "FsgjKCY91A0",
+      "destinations": {
+        "youtube": "FsgjKCY91A0"
+      },
+      "published_at": "2027-01-01T14:05:52.496972+00:00"
     }
   },
   "published_ids": [
@@ -3252,7 +3257,8 @@
     "p1743-e2",
     "p1762-e1",
     "p1763-e3",
-    "p1771-e2"
+    "p1771-e2",
+    "p1780-e2"
   ],
   "checks": [
     {
@@ -5713,6 +5719,7 @@
     "பக்கிங்ஹாம் கால்வாய் எந்த இரு மாநிலங்களை இணைக்கிறது? | Tamil GK #Shorts",
     "பி. சி. மகலனோபிஸ் வகுத்த வளர்ச்சி உத்தியுடன் தொடர்புடைய ஐந்தாண்டுத் திட்டம்... | Tamil GK #Shorts",
     "வள்ளுவரின் கூற்றுப்படி, ஒருவரின் அன்பை வெளிப்படுத்துவது எது? | Tamil GK #Shorts",
-    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts"
+    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts",
+    "Which process causes excessive algal growth in water bodies? #Shorts"
   ]
 }
