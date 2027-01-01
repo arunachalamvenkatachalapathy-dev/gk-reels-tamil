@@ -422,7 +422,9 @@ def recent_titles(youtube, scan):
         raise RuntimeError("OAuth identity mismatch while reading uploads playlist")
     uploads = channels[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     titles, token = set(), None
-    while len(titles) < scan:
+    # Scan the whole uploads playlist. A fixed window silently forgets old
+    # uploads once the channel outgrows it, which lets a duplicate through.
+    while True:
         resp = execute_read_with_retry(
             youtube.playlistItems().list(part="snippet", playlistId=uploads, maxResults=min(50, scan), pageToken=token)
         )
@@ -580,6 +582,9 @@ def main():
     os.environ["YT_CHANNEL_ID"] = config["channel_id"]
     youtube = get_youtube_client()
     known_titles = recent_titles(youtube, int(config.get("recent_upload_scan", 50)))
+    known_titles |= set(state.get("known_titles", []))
+    state["known_titles"] = sorted(known_titles)
+    duplicate_blocked = {s.get("question_id") for s in state.get("skipped_external", []) if s.get("reason") == "title already on channel"}
 
     work = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "tamil-stock"
     work.mkdir(parents=True, exist_ok=True)
@@ -603,6 +608,10 @@ def main():
         if manifest["title"] in known_titles or title_key in {re.sub(r"\s+", "", t) for t in known_titles}:
             state.setdefault("skipped_external", []).append({"question_id": qid, "reason": "title already on channel", "at": now.isoformat()})
             print(f"Skip {qid}: its title is already uploaded on the channel (owner-scheduled copy).")
+            continue
+        if qid in duplicate_blocked:
+            state.setdefault("duplicate_gate_review", []).append({"question_id": qid, "title": manifest["title"], "at": now.isoformat(), "note": "previously blocked as duplicate, now matches nothing; held for review"})
+            print(f"DUPLICATE_GATE_REVIEW {qid}: a duplicate block that had held now clears; holding for review instead of publishing")
             continue
         chosen = (qid, manifest, video_bytes)
         break
@@ -628,6 +637,8 @@ def main():
     destinations = {"youtube": receipt}
     state["slots"][slot["key"]].update(status="published", youtube_id=receipt, destinations=destinations, published_at=datetime.now(timezone.utc).isoformat())
     state.setdefault("published_ids", []).append(qid)
+    if manifest["title"] not in state.setdefault("known_titles", []):
+        state["known_titles"].append(manifest["title"])
     persist(sd, state, config, "Record confirmed Tamil stock YouTube receipt")
 
     state["slots"][slot["key"]]["affiliate_comment"] = post_affiliate_comment(youtube, receipt, affiliate_comment(affiliate_label_used, affiliate_query_used))
