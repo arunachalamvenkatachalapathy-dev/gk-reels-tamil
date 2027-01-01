@@ -3090,6 +3090,17 @@
         "comment_id": "Ugx36-qAnfs9cfE0k7Z4AaABAg",
         "text": "இன்றைய கேள்விக்கான புத்தகங்கள் (TNPSC):\nhttps://www.amazon.in/s?k=tnpsc+books&tag=beggy-21\nஇது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.\nShorts கமெண்டில் லிங்க் கிளிக் ஆகாது, காபி செய்து பிரவுசரில் திறக்கவும்.\nஇலவச guide-க்கு \"gk snippets\" கமெண்ட் செய்யுங்கள்."
       }
+    },
+    "2027-01-01:morning": {
+      "key": "2027-01-01:morning",
+      "slot": "morning",
+      "opens_at": "2027-01-01T07:30:00+05:30",
+      "drift_seconds": 450,
+      "status": "pending",
+      "frame": "1080x1920",
+      "question_id": "p1771-e2",
+      "sha256": "6de7ea9238d9e50afa5a5920dc703745aae1d4cbec190042a23a67e2aaa9cfb6",
+      "run_id": "53073609378"
     }
   },
   "published_ids": [
@@ -5490,6 +5501,18 @@
       "run_id": "53036488089",
       "event": "schedule",
       "slot": null,
+      "mode": "scheduled"
+    },
+    {
+      "at": "2027-01-01T02:07:30.369786+00:00",
+      "run_id": "53073609378",
+      "event": "workflow_dispatch",
+      "slot": {
+        "key": "2027-01-01:morning",
+        "slot": "morning",
+        "opens_at": "2027-01-01T07:30:00+05:30",
+        "drift_seconds": 450
+      },
       "mode": "scheduled"
     }
   ],
