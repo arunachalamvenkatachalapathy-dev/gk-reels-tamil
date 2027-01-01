@@ -3103,7 +3103,12 @@
       "run_id": "53073609378",
       "youtube_id": "0Z3v8vGtsTk",
       "destinations": {
-        "youtube": "0Z3v8vGtsTk"
+        "youtube": "0Z3v8vGtsTk",
+        "facebook": {
+          "id": "1864911038303835",
+          "status": "published",
+          "url": "/reel/1864911038303835/"
+        }
       },
       "published_at": "2027-01-01T02:07:48.401068+00:00",
       "affiliate_comment": {
