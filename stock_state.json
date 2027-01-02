@@ -3186,6 +3186,17 @@
         "comment_id": "UgzviL8kuCoeb0rtthl4AaABAg",
         "text": "இன்றைய கேள்விக்கான புத்தகங்கள் (TNPSC):\nhttps://www.amazon.in/s?k=tnpsc+books&tag=beggy-21\nஇது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.\nShorts கமெண்டில் லிங்க் கிளிக் ஆகாது, காபி செய்து பிரவுசரில் திறக்கவும்.\nஇலவச guide-க்கு \"gk snippets\" கமெண்ட் செய்யுங்கள்."
       }
+    },
+    "2027-01-02:afternoon": {
+      "key": "2027-01-02:afternoon",
+      "slot": "afternoon",
+      "opens_at": "2027-01-02T19:30:00+05:30",
+      "drift_seconds": 871,
+      "status": "pending",
+      "frame": "1080x1920",
+      "question_id": "p1797-e1",
+      "sha256": "9c56961c778afa162bf97660f26f0bdfd228ec1b0ccb08dd3b95aaa2d8514ce8",
+      "run_id": "53308985106"
     }
   },
   "published_ids": [
@@ -5647,6 +5658,18 @@
       "event": "schedule",
       "slot": null,
       "mode": "scheduled"
+    },
+    {
+      "at": "2027-01-02T14:14:30.827281+00:00",
+      "run_id": "53308985106",
+      "event": "workflow_dispatch",
+      "slot": {
+        "key": "2027-01-02:afternoon",
+        "slot": "afternoon",
+        "opens_at": "2027-01-02T19:30:00+05:30",
+        "drift_seconds": 871
+      },
+      "mode": "scheduled"
     }
   ],
   "skipped_external": [],
@@ -5664,6 +5687,7 @@
     "How Does Removing GST Tax Cascading Affect Costs? | Tamil GK #Shorts",
     "Identify the correct expansion/meaning of \"CEDAW\" #Shorts",
     "In G. U. Pope's verse translation of Thirukkural 737, the two waters (irupunal) are waters … #Shorts",
+    "In India, Dafla tribe is found in #Shorts",
     "In the Bahmani Sultanate, the officials called tarafdars governed which administrative unit… #Shorts",
     "In what form were the duties of the state included in the Constitution? #Shorts",
     "In which district is the Theravaikandigai reservoir dedicated on 21 November 2020 to serve … #Shorts",
@@ -5795,7 +5819,6 @@
     "பக்கிங்ஹாம் கால்வாய் எந்த இரு மாநிலங்களை இணைக்கிறது? | Tamil GK #Shorts",
     "பி. சி. மகலனோபிஸ் வகுத்த வளர்ச்சி உத்தியுடன் தொடர்புடைய ஐந்தாண்டுத் திட்டம்... | Tamil GK #Shorts",
     "வள்ளுவரின் கூற்றுப்படி, ஒருவரின் அன்பை வெளிப்படுத்துவது எது? | Tamil GK #Shorts",
-    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts",
-    "In India, Dafla tribe is found in #Shorts"
+    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts"
   ]
 }
