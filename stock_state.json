@@ -3192,11 +3192,16 @@
       "slot": "afternoon",
       "opens_at": "2027-01-02T19:30:00+05:30",
       "drift_seconds": 871,
-      "status": "pending",
+      "status": "published",
       "frame": "1080x1920",
       "question_id": "p1797-e1",
       "sha256": "9c56961c778afa162bf97660f26f0bdfd228ec1b0ccb08dd3b95aaa2d8514ce8",
-      "run_id": "53308985106"
+      "run_id": "53308985106",
+      "youtube_id": "Ql1vlbYuoo4",
+      "destinations": {
+        "youtube": "Ql1vlbYuoo4"
+      },
+      "published_at": "2027-01-02T14:14:50.010272+00:00"
     }
   },
   "published_ids": [
@@ -3318,7 +3323,8 @@
     "p1763-e3",
     "p1771-e2",
     "p1780-e2",
-    "p1781-e1"
+    "p1781-e1",
+    "p1797-e1"
   ],
   "checks": [
     {
@@ -5819,6 +5825,7 @@
     "பக்கிங்ஹாம் கால்வாய் எந்த இரு மாநிலங்களை இணைக்கிறது? | Tamil GK #Shorts",
     "பி. சி. மகலனோபிஸ் வகுத்த வளர்ச்சி உத்தியுடன் தொடர்புடைய ஐந்தாண்டுத் திட்டம்... | Tamil GK #Shorts",
     "வள்ளுவரின் கூற்றுப்படி, ஒருவரின் அன்பை வெளிப்படுத்துவது எது? | Tamil GK #Shorts",
-    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts"
+    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts",
+    "Who coined the name Pakistan in the 1933 pamphlet Now or Never? #Shorts"
   ]
 }
