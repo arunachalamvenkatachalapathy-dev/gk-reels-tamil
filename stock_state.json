@@ -3154,6 +3154,17 @@
         "comment_id": "Ugwbia6TIAsO-5zN65B4AaABAg",
         "text": "இன்றைய கேள்விக்கான புத்தகங்கள் (TNPSC):\nhttps://www.amazon.in/s?k=tnpsc+books&tag=beggy-21\nஇது affiliate லிங்க், சிறு கமிஷன் எனக்கு கிடைக்கும்.\nShorts கமெண்டில் லிங்க் கிளிக் ஆகாது, காபி செய்து பிரவுசரில் திறக்கவும்.\nஇலவச guide-க்கு \"gk snippets\" கமெண்ட் செய்யுங்கள்."
       }
+    },
+    "2027-01-02:morning": {
+      "key": "2027-01-02:morning",
+      "slot": "morning",
+      "opens_at": "2027-01-02T07:30:00+05:30",
+      "drift_seconds": 567,
+      "status": "pending",
+      "frame": "1080x1920",
+      "question_id": "p1781-e1",
+      "sha256": "3f59d78a866070da1f1512dd033af7e05260a9aea25c02b5ffd960409f10ce98",
+      "run_id": "53233844366"
     }
   },
   "published_ids": [
@@ -5595,6 +5606,18 @@
       "event": "schedule",
       "slot": null,
       "mode": "scheduled"
+    },
+    {
+      "at": "2027-01-02T02:09:26.613883+00:00",
+      "run_id": "53233844366",
+      "event": "workflow_dispatch",
+      "slot": {
+        "key": "2027-01-02:morning",
+        "slot": "morning",
+        "opens_at": "2027-01-02T07:30:00+05:30",
+        "drift_seconds": 567
+      },
+      "mode": "scheduled"
     }
   ],
   "skipped_external": [],
@@ -5700,6 +5723,7 @@
     "Which one of the following was proved to be an important association in Socio-Religious #Shorts",
     "Which option correctly expands the acronym AYUSH? #Shorts",
     "Which organism causes whooping cough? #Shorts",
+    "Which process causes excessive algal growth in water bodies? #Shorts",
     "Which provision was added to the Constitution by the First Amendment in 1951? #Shorts",
     "Which star is nearest to Earth after the Sun? #Shorts",
     "Which state has the largest number of members in Lok Sabha? #Shorts",
@@ -5742,7 +5766,6 @@
     "பக்கிங்ஹாம் கால்வாய் எந்த இரு மாநிலங்களை இணைக்கிறது? | Tamil GK #Shorts",
     "பி. சி. மகலனோபிஸ் வகுத்த வளர்ச்சி உத்தியுடன் தொடர்புடைய ஐந்தாண்டுத் திட்டம்... | Tamil GK #Shorts",
     "வள்ளுவரின் கூற்றுப்படி, ஒருவரின் அன்பை வெளிப்படுத்துவது எது? | Tamil GK #Shorts",
-    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts",
-    "Which process causes excessive algal growth in water bodies? #Shorts"
+    "வேலூர் கலகத்தைக் கட்டுப்பாட்டுக்குள் கொண்டு வந்த இராணுவத் தளபதி ______ ஆவார். | Tamil GK #Shorts"
   ]
 }
